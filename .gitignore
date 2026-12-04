@@ -1,0 +1,14 @@
+backend/.venv/
+backend/data/
+backend/.env
+backend/runs/
+backend/models/*.pt
+backend/models/*.ts
+!backend/models/ppo_traffic.zip
+frontend/node_modules/
+__pycache__/
+*.pyc
+backend/models/*.onnx
+*.log
+.DS_Store
+Thumbs.db

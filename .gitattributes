@@ -1,0 +1,7 @@
+* text=auto
+*.sh text eol=lf
+*.mp4 binary
+*.webm binary
+*.zip binary
+*.woff binary
+*.woff2 binary

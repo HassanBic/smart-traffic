@@ -1,0 +1,33 @@
+# Keep the build context small and free of local-only files.
+
+# Local Python environment and caches (Windows binaries, useless in Linux)
+backend/.venv/
+**/__pycache__/
+**/*.pyc
+
+# Runtime data: local database, uploads, evidence, SUMO network
+backend/data/
+backend/runs/
+
+# Settings are passed in by docker-compose (env_file), never baked into the image
+backend/.env
+
+# Model weights are mounted from ./backend/models at run time
+# (ppo_traffic.zip is still copied so a plain `docker build` works)
+backend/models/*.pt
+backend/models/*.ts
+
+# Frontend: the image builds its own dist from source
+frontend/node_modules/
+frontend/dist/
+
+# Editor / VCS / Docker files
+.git/
+.vscode/
+.idea/
+Dockerfile
+docker-compose.yml
+.dockerignore
+*.md
+start.bat
+start.sh

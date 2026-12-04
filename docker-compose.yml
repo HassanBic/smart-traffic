@@ -1,0 +1,38 @@
+# docker compose up --build   ->   http://localhost:8000
+# Only the database (for running the backend from VS Code against Postgres):
+#   docker compose up -d db
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: traffic
+      POSTGRES_PASSWORD: traffic
+      POSTGRES_DB: traffic
+    ports:
+      - "127.0.0.1:5432:5432"   # reachable from this PC only
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U traffic"]
+      interval: 3s
+      retries: 20
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    # Same settings file the local run uses (left-hand traffic, YOLO size, ...).
+    env_file:
+      - path: backend/.env
+        required: false
+    # `environment` wins over env_file: inside Docker the database is the `db` service.
+    environment:
+      DATABASE_URL: postgresql+psycopg2://traffic:traffic@db:5432/traffic
+    ports:
+      - "8000:8000"
+    volumes:
+      - appdata:/app/backend/data
+      - ./backend/models:/app/backend/models
+volumes:
+  pgdata:
+  appdata:

@@ -1,0 +1,22 @@
+# Web API
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+sqlalchemy>=2.0
+psycopg2-binary>=2.9          # PostgreSQL driver (SQLite needs nothing)
+
+# Traffic simulation + reinforcement learning
+eclipse-sumo>=1.20            # SUMO binaries, no separate install needed
+traci>=1.20
+libsumo>=1.20
+gymnasium>=0.29
+stable-baselines3>=2.3        # PPO (installs PyTorch)
+
+# Video analysis
+ultralytics>=8.3.100          # YOLO11 + ByteTrack + YOLOE
+lap>=0.5.12                   # needed by ByteTrack
+opencv-python-headless>=4.9
+easyocr>=1.7                  # number plate OCR
+imageio>=2.34
+imageio-ffmpeg>=0.5           # H.264 evidence clips that play in the browser
+numpy

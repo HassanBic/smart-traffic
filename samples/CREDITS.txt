@@ -1,0 +1,15 @@
+Sample videos for testing the video analysis module.
+
+car-detection.mp4
+person-bicycle-car-detection.mp4
+
+Source: Intel IoT Devkit sample videos
+https://github.com/intel-iot-devkit/sample-videos
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+Credit Intel when showing these clips.
+
+helmet-he2.mp4         - github.com/viddesh1/Bike-Helmet-Detection (MIT)
+plates-anpr-sample.mp4 - huggingface.co/spaces/Abs6187/Helmet_Detection_OCR_ANPR (licence not stated; testing only)
+aerial-city.mp4        - huggingface.co/spaces/MohammadReza-Halakoo/yolo_aerial_detection_persian (licence not stated; testing only)
+Ambulance_responding_sirens_in_Edinburgh_(2019).webm - Wikimedia Commons (free licence; see the file page on commons.wikimedia.org)
+vecteezy_*.mp4         - Vecteezy (vecteezy.com), downloaded for testing; see Vecteezy's licence terms before reuse
